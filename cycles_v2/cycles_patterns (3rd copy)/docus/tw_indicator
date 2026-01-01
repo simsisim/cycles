@@ -1,0 +1,824 @@
+https://fr.tradingview.com/script/wZwWxSpI-Goertzel-Cycle-Composite-Wave-Loxx/
+
+
+As the financial markets become increasingly complex and data-driven, traders and analysts must leverage powerful tools to gain insights and make informed decisions. One such tool is the Goertzel Cycle Composite Wave indicator, a sophisticated technical analysis indicator that helps identify cyclical patterns in financial data. This powerful tool is capable of detecting cyclical patterns in financial data, helping traders to make better predictions and optimize their trading strategies. With its unique combination of mathematical algorithms and advanced charting capabilities, this indicator has the potential to revolutionize the way we approach financial modeling and trading.
+
+*** To decrease the load time of this indicator, only XX many bars back will render to the chart. You can control this value with the setting "Number of Bars to Render". This doesn't have anything to do with repainting or the indicator being endpointed***
+
+█ Brief Overview of the Goertzel Cycle Composite Wave
+
+The Goertzel Cycle Composite Wave is a sophisticated technical analysis tool that utilizes the Goertzel algorithm to analyze and visualize cyclical components within a financial time series. By identifying these cycles and their characteristics, the indicator aims to provide valuable insights into the market's underlying price movements, which could potentially be used for making informed trading decisions.
+
+The Goertzel Cycle Composite Wave is considered a non-repainting and endpointed indicator. This means that once a value has been calculated for a specific bar, that value will not change in subsequent bars, and the indicator is designed to have a clear start and end point. This is an important characteristic for indicators used in technical analysis, as it allows traders to make informed decisions based on historical data without the risk of hindsight bias or future changes in the indicator's values. This means traders can use this indicator trading purposes.
+
+The repainting version of this indicator with forecasting, cycle selection/elimination options, and data output table can be found here:
+
+Goertzel Browser
+
+
+The primary purpose of this indicator is to:
+
+1. Detect and analyze the dominant cycles present in the price data.
+2. Reconstruct and visualize the composite wave based on the detected cycles.
+
+To achieve this, the indicator performs several tasks:
+
+1. Detrending the price data: The indicator preprocesses the price data using various detrending techniques, such as Hodrick-Prescott filters, zero-lag moving averages, and linear regression, to remove the underlying trend and focus on the cyclical components.
+2. Applying the Goertzel algorithm: The indicator applies the Goertzel algorithm to the detrended price data, identifying the dominant cycles and their characteristics, such as amplitude, phase, and cycle strength.
+3. Constructing the composite wave: The indicator reconstructs the composite wave by combining the detected cycles, either by using a user-defined list of cycles or by selecting the top N cycles based on their amplitude or cycle strength.
+4. Visualizing the composite wave: The indicator plots the composite wave, using solid lines for the cycles. The color of the lines indicates whether the wave is increasing or decreasing.
+
+This indicator is a powerful tool that employs the Goertzel algorithm to analyze and visualize the cyclical components within a financial time series. By providing insights into the underlying price movements, the indicator aims to assist traders in making more informed decisions.
+
+█ What is the Goertzel Algorithm?
+
+The Goertzel algorithm, named after Gerald Goertzel, is a digital signal processing technique that is used to efficiently compute individual terms of the Discrete Fourier Transform (DFT). It was first introduced in 1958, and since then, it has found various applications in the fields of engineering, mathematics, and physics.
+
+The Goertzel algorithm is primarily used to detect specific frequency components within a digital signal, making it particularly useful in applications where only a few frequency components are of interest. The algorithm is computationally efficient, as it requires fewer calculations than the Fast Fourier Transform (FFT) when detecting a small number of frequency components. This efficiency makes the Goertzel algorithm a popular choice in applications such as:
+
+1. Telecommunications: The Goertzel algorithm is used for decoding Dual-Tone Multi-Frequency (DTMF) signals, which are the tones generated when pressing buttons on a telephone keypad. By identifying specific frequency components, the algorithm can accurately determine which button has been pressed.
+2. Audio processing: The algorithm can be used to detect specific pitches or harmonics in an audio signal, making it useful in applications like pitch detection and tuning musical instruments.
+3. Vibration analysis: In the field of mechanical engineering, the Goertzel algorithm can be applied to analyze vibrations in rotating machinery, helping to identify faulty components or signs of wear.
+4. Power system analysis: The algorithm can be used to measure harmonic content in power systems, allowing engineers to assess power quality and detect potential issues.
+
+The Goertzel algorithm is used in these applications because it offers several advantages over other methods, such as the FFT:
+
+1. Computational efficiency: The Goertzel algorithm requires fewer calculations when detecting a small number of frequency components, making it more computationally efficient than the FFT in these cases.
+2. Real-time analysis: The algorithm can be implemented in a streaming fashion, allowing for real-time analysis of signals, which is crucial in applications like telecommunications and audio processing.
+3. Memory efficiency: The Goertzel algorithm requires less memory than the FFT, as it only computes the frequency components of interest.
+4. Precision: The algorithm is less susceptible to numerical errors compared to the FFT, ensuring more accurate results in applications where precision is essential.
+
+The Goertzel algorithm is an efficient digital signal processing technique that is primarily used to detect specific frequency components within a signal. Its computational efficiency, real-time capabilities, and precision make it an attractive choice for various applications, including telecommunications, audio processing, vibration analysis, and power system analysis. The algorithm has been widely adopted since its introduction in 1958 and continues to be an essential tool in the fields of engineering, mathematics, and physics.
+
+█ Goertzel Algorithm in Quantitative Finance: In-Depth Analysis and Applications
+
+The Goertzel algorithm, initially designed for signal processing in telecommunications, has gained significant traction in the financial industry due to its efficient frequency detection capabilities. In quantitative finance, the Goertzel algorithm has been utilized for uncovering hidden market cycles, developing data-driven trading strategies, and optimizing risk management. This section delves deeper into the applications of the Goertzel algorithm in finance, particularly within the context of quantitative trading and analysis.
+
+Unveiling Hidden Market Cycles:
+Market cycles are prevalent in financial markets and arise from various factors, such as economic conditions, investor psychology, and market participant behavior. The Goertzel algorithm's ability to detect and isolate specific frequencies in price data helps trader analysts identify hidden market cycles that may otherwise go unnoticed. By examining the amplitude, phase, and periodicity of each cycle, traders can better understand the underlying market structure and dynamics, enabling them to develop more informed and effective trading strategies.
+
+Developing Quantitative Trading Strategies:
+The Goertzel algorithm's versatility allows traders to incorporate its insights into a wide range of trading strategies. By identifying the dominant market cycles in a financial instrument's price data, traders can create data-driven strategies that capitalize on the cyclical nature of markets.
+
+For instance, a trader may develop a mean-reversion strategy that takes advantage of the identified cycles. By establishing positions when the price deviates from the predicted cycle, the trader can profit from the subsequent reversion to the cycle's mean. Similarly, a momentum-based strategy could be designed to exploit the persistence of a dominant cycle by entering positions that align with the cycle's direction.
+
+Enhancing Risk Management:
+The Goertzel algorithm plays a vital role in risk management for quantitative strategies. By analyzing the cyclical components of a financial instrument's price data, traders can gain insights into the potential risks associated with their trading strategies.
+
+By monitoring the amplitude and phase of dominant cycles, a trader can detect changes in market dynamics that may pose risks to their positions. For example, a sudden increase in amplitude may indicate heightened volatility, prompting the trader to adjust position sizing or employ hedging techniques to protect their portfolio. Additionally, changes in phase alignment could signal a potential shift in market sentiment, necessitating adjustments to the trading strategy.
+
+Expanding Quantitative Toolkits:
+Traders can augment the Goertzel algorithm's insights by combining it with other quantitative techniques, creating a more comprehensive and sophisticated analysis framework. For example, machine learning algorithms, such as neural networks or support vector machines, could be trained on features extracted from the Goertzel algorithm to predict future price movements more accurately.
+
+Furthermore, the Goertzel algorithm can be integrated with other technical analysis tools, such as moving averages or oscillators, to enhance their effectiveness. By applying these tools to the identified cycles, traders can generate more robust and reliable trading signals.
+
+The Goertzel algorithm offers invaluable benefits to quantitative finance practitioners by uncovering hidden market cycles, aiding in the development of data-driven trading strategies, and improving risk management. By leveraging the insights provided by the Goertzel algorithm and integrating it with other quantitative techniques, traders can gain a deeper understanding of market dynamics and devise more effective trading strategies.
+
+█ Indicator Inputs
+
+src: This is the source data for the analysis, typically the closing price of the financial instrument.
+
+detrendornot: This input determines the method used for detrending the source data. Detrending is the process of removing the underlying trend from the data to focus on the cyclical components.
+
+The available options are:
+hpsmthdt: Detrend using Hodrick-Prescott filter centered moving average.
+zlagsmthdt: Detrend using zero-lag moving average centered moving average.
+logZlagRegression: Detrend using logarithmic zero-lag linear regression.
+hpsmth: Detrend using Hodrick-Prescott filter.
+zlagsmth: Detrend using zero-lag moving average.
+
+DT_HPper1 and DT_HPper2: These inputs define the period range for the Hodrick-Prescott filter centered moving average when detrendornot is set to hpsmthdt.
+
+DT_ZLper1 and DT_ZLper2: These inputs define the period range for the zero-lag moving average centered moving average when detrendornot is set to zlagsmthdt.
+
+DT_RegZLsmoothPer: This input defines the period for the zero-lag moving average used in logarithmic zero-lag linear regression when detrendornot is set to logZlagRegression.
+
+HPsmoothPer: This input defines the period for the Hodrick-Prescott filter when detrendornot is set to hpsmth.
+
+ZLMAsmoothPer: This input defines the period for the zero-lag moving average when detrendornot is set to zlagsmth.
+
+MaxPer: This input sets the maximum period for the Goertzel algorithm to search for cycles.
+
+squaredAmp: This boolean input determines whether the amplitude should be squared in the Goertzel algorithm.
+
+useAddition: This boolean input determines whether the Goertzel algorithm should use addition for combining the cycles.
+
+useCosine: This boolean input determines whether the Goertzel algorithm should use cosine waves instead of sine waves.
+
+UseCycleStrength: This boolean input determines whether the Goertzel algorithm should compute the cycle strength, which is a normalized measure of the cycle's amplitude.
+
+WindowSizePast: These inputs define the window size for the composite wave.
+
+FilterBartels: This boolean input determines whether Bartel's test should be applied to filter out non-significant cycles.
+
+BartNoCycles: This input sets the number of cycles to be used in Bartel's test.
+
+BartSmoothPer: This input sets the period for the moving average used in Bartel's test.
+
+BartSigLimit: This input sets the significance limit for Bartel's test, below which cycles are considered insignificant.
+
+SortBartels: This boolean input determines whether the cycles should be sorted by their Bartel's test results.
+
+StartAtCycle: This input determines the starting index for selecting the top N cycles when UseCycleList is set to false. This allows you to skip a certain number of cycles from the top before selecting the desired number of cycles.
+
+UseTopCycles: This input sets the number of top cycles to use for constructing the composite wave when UseCycleList is set to false. The cycles are ranked based on their amplitudes or cycle strengths, depending on the UseCycleStrength input.
+
+SubtractNoise: This boolean input determines whether to subtract the noise (remaining cycles) from the composite wave. If set to true, the composite wave will only include the top N cycles specified by UseTopCycles.
+
+█ Exploring Auxiliary Functions
+
+The following functions demonstrate advanced techniques for analyzing financial markets, including zero-lag moving averages, Bartels probability, detrending, and Hodrick-Prescott filtering. This section examines each function in detail, explaining their purpose, methodology, and applications in finance. We will examine how each function contributes to the overall performance and effectiveness of the indicator and how they work together to create a powerful analytical tool.
+
+Zero-Lag Moving Average:
+The zero-lag moving average function is designed to minimize the lag typically associated with moving averages. This is achieved through a two-step weighted linear regression process that emphasizes more recent data points. The function calculates a linearly weighted moving average (LWMA) on the input data and then applies another LWMA on the result. By doing this, the function creates a moving average that closely follows the price action, reducing the lag and improving the responsiveness of the indicator.
+
+The zero-lag moving average function is used in the indicator to provide a responsive, low-lag smoothing of the input data. This function helps reduce the noise and fluctuations in the data, making it easier to identify and analyze underlying trends and patterns. By minimizing the lag associated with traditional moving averages, this function allows the indicator to react more quickly to changes in market conditions, providing timely signals and improving the overall effectiveness of the indicator.
+
+Bartels Probability:
+The Bartels probability function calculates the probability of a given cycle being significant in a time series. It uses a mathematical test called the Bartels test to assess the significance of cycles detected in the data. The function calculates coefficients for each detected cycle and computes an average amplitude and an expected amplitude. By comparing these values, the Bartels probability is derived, indicating the likelihood of a cycle's significance. This information can help in identifying and analyzing dominant cycles in financial markets.
+
+The Bartels probability function is incorporated into the indicator to assess the significance of detected cycles in the input data. By calculating the Bartels probability for each cycle, the indicator can prioritize the most significant cycles and focus on the market dynamics that are most relevant to the current trading environment. This function enhances the indicator's ability to identify dominant market cycles, improving its predictive power and aiding in the development of effective trading strategies.
+
+Detrend Logarithmic Zero-Lag Regression:
+The detrend logarithmic zero-lag regression function is used for detrending data while minimizing lag. It combines a zero-lag moving average with a linear regression detrending method. The function first calculates the zero-lag moving average of the logarithm of input data and then applies a linear regression to remove the trend. By detrending the data, the function isolates the cyclical components, making it easier to analyze and interpret the underlying market dynamics.
+
+The detrend logarithmic zero-lag regression function is used in the indicator to isolate the cyclical components of the input data. By detrending the data, the function enables the indicator to focus on the cyclical movements in the market, making it easier to analyze and interpret market dynamics. This function is essential for identifying cyclical patterns and understanding the interactions between different market cycles, which can inform trading decisions and enhance overall market understanding.
+
+Bartels Cycle Significance Test:
+The Bartels cycle significance test is a function that combines the Bartels probability function and the detrend logarithmic zero-lag regression function to assess the significance of detected cycles. The function calculates the Bartels probability for each cycle and stores the results in an array. By analyzing the probability values, traders and analysts can identify the most significant cycles in the data, which can be used to develop trading strategies and improve market understanding.
+
+The Bartels cycle significance test function is integrated into the indicator to provide a comprehensive analysis of the significance of detected cycles. By combining the Bartels probability function and the detrend logarithmic zero-lag regression function, this test evaluates the significance of each cycle and stores the results in an array. The indicator can then use this information to prioritize the most significant cycles and focus on the most relevant market dynamics. This function enhances the indicator's ability to identify and analyze dominant market cycles, providing valuable insights for trading and market analysis.
+
+Hodrick-Prescott Filter:
+The Hodrick-Prescott filter is a popular technique used to separate the trend and cyclical components of a time series. The function applies a smoothing parameter to the input data and calculates a smoothed series using a two-sided filter. This smoothed series represents the trend component, which can be subtracted from the original data to obtain the cyclical component. The Hodrick-Prescott filter is commonly used in economics and finance to analyze economic data and financial market trends.
+
+The Hodrick-Prescott filter is incorporated into the indicator to separate the trend and cyclical components of the input data. By applying the filter to the data, the indicator can isolate the trend component, which can be used to analyze long-term market trends and inform trading decisions. Additionally, the cyclical component can be used to identify shorter-term market dynamics and provide insights into potential trading opportunities. The inclusion of the Hodrick-Prescott filter adds another layer of analysis to the indicator, making it more versatile and comprehensive.
+
+Detrending Options: Detrend Centered Moving Average:
+The detrend centered moving average function provides different detrending methods, including the Hodrick-Prescott filter and the zero-lag moving average, based on the selected detrending method. The function calculates two sets of smoothed values using the chosen method and subtracts one set from the other to obtain a detrended series. By offering multiple detrending options, this function allows traders and analysts to select the most appropriate method for their specific needs and preferences.
+
+The detrend centered moving average function is integrated into the indicator to provide users with multiple detrending options, including the Hodrick-Prescott filter and the zero-lag moving average. By offering multiple detrending methods, the indicator allows users to customize the analysis to their specific needs and preferences, enhancing the indicator's overall utility and adaptability. This function ensures that the indicator can cater to a wide range of trading styles and objectives, making it a valuable tool for a diverse group of market participants.
+
+The auxiliary functions functions discussed in this section demonstrate the power and versatility of mathematical techniques in analyzing financial markets. By understanding and implementing these functions, traders and analysts can gain valuable insights into market dynamics, improve their trading strategies, and make more informed decisions. The combination of zero-lag moving averages, Bartels probability, detrending methods, and the Hodrick-Prescott filter provides a comprehensive toolkit for analyzing and interpreting financial data. The integration of advanced functions in a financial indicator creates a powerful and versatile analytical tool that can provide valuable insights into financial markets. By combining the zero-lag moving average,
+
+█ In-Depth Analysis of the Goertzel Cycle Composite Wave Code
+
+The Goertzel Cycle Composite Wave code is an implementation of the Goertzel Algorithm, an efficient technique to perform spectral analysis on a signal. The code is designed to detect and analyze dominant cycles within a given financial market data set. This section will provide an extremely detailed explanation of the code, its structure, functions, and intended purpose.
+
+Function signature and input parameters:
+The Goertzel Cycle Composite Wave function accepts numerous input parameters for customization, including source data (src), the current bar (forBar), sample size (samplesize), period (per), squared amplitude flag (squaredAmp), addition flag (useAddition), cosine flag (useCosine), cycle strength flag (UseCycleStrength), past sizes (WindowSizePast), Bartels filter flag (FilterBartels), Bartels-related parameters (BartNoCycles, BartSmoothPer, BartSigLimit), sorting flag (SortBartels), and output buffers (goeWorkPast, cyclebuffer, amplitudebuffer, phasebuffer, cycleBartelsBuffer).
+
+Initializing variables and arrays:
+The code initializes several float arrays (goeWork1, goeWork2, goeWork3, goeWork4) with the same length as twice the period (2 * per). These arrays store intermediate results during the execution of the algorithm.
+
+Preprocessing input data:
+The input data (src) undergoes preprocessing to remove linear trends. This step enhances the algorithm's ability to focus on cyclical components in the data. The linear trend is calculated by finding the slope between the first and last values of the input data within the sample.
+
+Iterative calculation of Goertzel coefficients:
+The core of the Goertzel Cycle Composite Wave algorithm lies in the iterative calculation of Goertzel coefficients for each frequency bin. These coefficients represent the spectral content of the input data at different frequencies. The code iterates through the range of frequencies, calculating the Goertzel coefficients using a nested loop structure.
+
+Cycle strength computation:
+The code calculates the cycle strength based on the Goertzel coefficients. This is an optional step, controlled by the UseCycleStrength flag. The cycle strength provides information on the relative influence of each cycle on the data per bar, considering both amplitude and cycle length. The algorithm computes the cycle strength either by squaring the amplitude (controlled by squaredAmp flag) or using the actual amplitude values.
+
+Phase calculation:
+The Goertzel Cycle Composite Wave code computes the phase of each cycle, which represents the position of the cycle within the input data. The phase is calculated using the arctangent function (math.atan) based on the ratio of the imaginary and real components of the Goertzel coefficients.
+
+Peak detection and cycle extraction:
+The algorithm performs peak detection on the computed amplitudes or cycle strengths to identify dominant cycles. It stores the detected cycles in the cyclebuffer array, along with their corresponding amplitudes and phases in the amplitudebuffer and phasebuffer arrays, respectively.
+
+Sorting cycles by amplitude or cycle strength:
+The code sorts the detected cycles based on their amplitude or cycle strength in descending order. This allows the algorithm to prioritize cycles with the most significant impact on the input data.
+
+Bartels cycle significance test:
+If the FilterBartels flag is set, the code performs a Bartels cycle significance test on the detected cycles. This test determines the statistical significance of each cycle and filters out the insignificant cycles. The significant cycles are stored in the cycleBartelsBuffer array. If the SortBartels flag is set, the code sorts the significant cycles based on their Bartels significance values.
+
+Waveform calculation:
+The Goertzel Cycle Composite Wave code calculates the waveform of the significant cycles for specified time windows. The windows are defined by the WindowSizePast parameters, respectively. The algorithm uses either cosine or sine functions (controlled by the useCosine flag) to calculate the waveforms for each cycle. The useAddition flag determines whether the waveforms should be added or subtracted.
+
+Storing waveforms in a matrix:
+The calculated waveforms for the cycle is stored in the matrix - goeWorkPast. This matrix holds the waveforms for the specified time windows. Each row in the matrix represents a time window position, and each column corresponds to a cycle.
+
+Returning the number of cycles:
+The Goertzel Cycle Composite Wave function returns the total number of detected cycles (number_of_cycles) after processing the input data. This information can be used to further analyze the results or to visualize the detected cycles.
+
+The Goertzel Cycle Composite Wave code is a comprehensive implementation of the Goertzel Algorithm, specifically designed for detecting and analyzing dominant cycles within financial market data. The code offers a high level of customization, allowing users to fine-tune the algorithm based on their specific needs. The Goertzel Cycle Composite Wave's combination of preprocessing, iterative calculations, cycle extraction, sorting, significance testing, and waveform calculation makes it a powerful tool for understanding cyclical components in financial data.
+
+█ Generating and Visualizing Composite Waveform
+
+The indicator calculates and visualizes the composite waveform for specified time windows based on the detected cycles. Here's a detailed explanation of this process:
+
+Updating WindowSizePast:
+The WindowSizePast is updated to ensure they are at least twice the MaxPer (maximum period).
+
+Initializing matrices and arrays:
+The matrix goeWorkPast is initialized to store the Goertzel results for specified time windows. Multiple arrays are also initialized to store cycle, amplitude, phase, and Bartels information.
+
+Preparing the source data (srcVal) array:
+The source data is copied into an array, srcVal, and detrended using one of the selected methods (hpsmthdt, zlagsmthdt, logZlagRegression, hpsmth, or zlagsmth).
+
+Goertzel function call:
+The Goertzel function is called to analyze the detrended source data and extract cycle information. The output, number_of_cycles, contains the number of detected cycles.
+
+Initializing arrays for waveforms:
+The goertzel array is initialized to store the endpoint Goertzel.
+
+Calculating composite waveform (goertzel array):
+The composite waveform is calculated by summing the selected cycles (either from the user-defined cycle list or the top cycles) and optionally subtracting the noise component.
+
+Drawing composite waveform (pvlines):
+The composite waveform is drawn on the chart using solid lines. The color of the lines is determined by the direction of the waveform (green for upward, red for downward).
+
+To summarize, this indicator generates a composite waveform based on the detected cycles in the financial data. It calculates the composite waveforms and visualizes them on the chart using colored lines.
+
+█ Enhancing the Goertzel Algorithm-Based Script for Financial Modeling and Trading
+
+The Goertzel algorithm-based script for detecting dominant cycles in financial data is a powerful tool for financial modeling and trading. It provides valuable insights into the past behavior of these cycles. However, as with any algorithm, there is always room for improvement. This section discusses potential enhancements to the existing script to make it even more robust and versatile for financial modeling, general trading, advanced trading, and high-frequency finance trading.
+
+Enhancements for Financial Modeling
+Data preprocessing: One way to improve the script's performance for financial modeling is to introduce more advanced data preprocessing techniques. This could include removing outliers, handling missing data, and normalizing the data to ensure consistent and accurate results.
+
+Additional detrending and smoothing methods: Incorporating more sophisticated detrending and smoothing techniques, such as wavelet transform or empirical mode decomposition, can help improve the script's ability to accurately identify cycles and trends in the data.
+
+Machine learning integration: Integrating machine learning techniques, such as artificial neural networks or support vector machines, can help enhance the script's predictive capabilities, leading to more accurate financial models.
+
+Enhancements for General and Advanced Trading
+Customizable indicator integration: Allowing users to integrate their own technical indicators can help improve the script's effectiveness for both general and advanced trading. By enabling the combination of the dominant cycle information with other technical analysis tools, traders can develop more comprehensive trading strategies.
+
+Risk management and position sizing: Incorporating risk management and position sizing functionality into the script can help traders better manage their trades and control potential losses. This can be achieved by calculating the optimal position size based on the user's risk tolerance and account size.
+
+Multi-timeframe analysis: Enhancing the script to perform multi-timeframe analysis can provide traders with a more holistic view of market trends and cycles. By identifying dominant cycles on different timeframes, traders can gain insights into the potential confluence of cycles and make better-informed trading decisions.
+
+Enhancements for High-Frequency Finance Trading
+Algorithm optimization: To ensure the script's suitability for high-frequency finance trading, optimizing the algorithm for faster execution is crucial. This can be achieved by employing efficient data structures and refining the calculation methods to minimize computational complexity.
+
+Real-time data streaming: Integrating real-time data streaming capabilities into the script can help high-frequency traders react to market changes more quickly. By continuously updating the cycle information based on real-time market data, traders can adapt their strategies accordingly and capitalize on short-term market fluctuations.
+
+Order execution and trade management: To fully leverage the script's capabilities for high-frequency trading, implementing functionality for automated order execution and trade management is essential. This can include features such as stop-loss and take-profit orders, trailing stops, and automated trade exit strategies.
+
+While the existing Goertzel algorithm-based script is a valuable tool for detecting dominant cycles in financial data, there are several potential enhancements that can make it even more powerful for financial modeling, general trading, advanced trading, and high-frequency finance trading. By incorporating these improvements, the script can become a more versatile and effective tool for traders and financial analysts alike.
+
+█ Understanding the Limitations of the Goertzel Algorithm
+
+While the Goertzel algorithm-based script for detecting dominant cycles in financial data provides valuable insights, it is important to be aware of its limitations and drawbacks. Some of the key drawbacks of this indicator are:
+
+Lagging nature:
+As with many other technical indicators, the Goertzel algorithm-based script can suffer from lagging effects, meaning that it may not immediately react to real-time market changes. This lag can lead to late entries and exits, potentially resulting in reduced profitability or increased losses.
+
+Parameter sensitivity:
+The performance of the script can be sensitive to the chosen parameters, such as the detrending methods, smoothing techniques, and cycle detection settings. Improper parameter selection may lead to inaccurate cycle detection or increased false signals, which can negatively impact trading performance.
+
+Complexity:
+The Goertzel algorithm itself is relatively complex, making it difficult for novice traders or those unfamiliar with the concept of cycle analysis to fully understand and effectively utilize the script. This complexity can also make it challenging to optimize the script for specific trading styles or market conditions.
+
+Overfitting risk:
+As with any data-driven approach, there is a risk of overfitting when using the Goertzel algorithm-based script. Overfitting occurs when a model becomes too specific to the historical data it was trained on, leading to poor performance on new, unseen data. This can result in misleading signals and reduced trading performance.
+
+Limited applicability:
+The Goertzel algorithm-based script may not be suitable for all markets, trading styles, or timeframes. Its effectiveness in detecting cycles may be limited in certain market conditions, such as during periods of extreme volatility or low liquidity.
+
+While the Goertzel algorithm-based script offers valuable insights into dominant cycles in financial data, it is essential to consider its drawbacks and limitations when incorporating it into a trading strategy. Traders should always use the script in conjunction with other technical and fundamental analysis tools, as well as proper risk management, to make well-informed trading decisions.
+
+█ Interpreting Results
+
+The Goertzel Cycle Composite Wave indicator can be interpreted by analyzing the plotted lines. The indicator plots two lines: composite waves. The composite wave represents the composite wave of the price data.
+
+The composite wave line displays a solid line, with green indicating a bullish trend and red indicating a bearish trend.
+
+Interpreting the Goertzel Cycle Composite Wave indicator involves identifying the trend of the composite wave lines and matching them with the corresponding bullish or bearish color.
+
+█ Conclusion
+
+The Goertzel Cycle Composite Wave indicator is a powerful tool for identifying and analyzing cyclical patterns in financial markets. Its ability to detect multiple cycles of varying frequencies and strengths make it a valuable addition to any trader's technical analysis toolkit. However, it is important to keep in mind that the Goertzel Cycle Composite Wave indicator should be used in conjunction with other technical analysis tools and fundamental analysis to achieve the best results. With continued refinement and development, the Goertzel Cycle Composite Wave indicator has the potential to become a highly effective tool for financial modeling, general trading, advanced trading, and high-frequency finance trading. Its accuracy and versatility make it a promising candidate for further research and development.
+
+█ Footnotes
+
+What is the Bartels Test for Cycle Significance?
+
+The Bartels Cycle Significance Test is a statistical method that determines whether the peaks and troughs of a time series are statistically significant. The test is named after its inventor, George Bartels, who developed it in the mid-20th century.
+
+The Bartels test is designed to analyze the cyclical components of a time series, which can help traders and analysts identify trends and cycles in financial markets. The test calculates a Bartels statistic, which measures the degree of non-randomness or autocorrelation in the time series.
+
+The Bartels statistic is calculated by first splitting the time series into two halves and calculating the range of the peaks and troughs in each half. The test then compares these ranges using a t-test, which measures the significance of the difference between the two ranges.
+
+If the Bartels statistic is greater than a critical value, it indicates that the peaks and troughs in the time series are non-random and that there is a significant cyclical component to the data. Conversely, if the Bartels statistic is less than the critical value, it suggests that the peaks and troughs are random and that there is no significant cyclical component.
+
+The Bartels Cycle Significance Test is particularly useful in financial analysis because it can help traders and analysts identify significant cycles in asset prices, which can in turn inform investment decisions. However, it is important to note that the test is not perfect and can produce false signals in certain situations, particularly in noisy or volatile markets. Therefore, it is always recommended to use the test in conjunction with other technical and fundamental indicators to confirm trends and cycles.
+
+Deep-dive into the Hodrick-Prescott Fitler
+
+The Hodrick-Prescott (HP) filter is a statistical tool used in economics and finance to separate a time series into two components: a trend component and a cyclical component. It is a powerful tool for identifying long-term trends in economic and financial data and is widely used by economists, central banks, and financial institutions around the world.
+
+The HP filter was first introduced in the 1990s by economists Robert Hodrick and Edward Prescott. It is a simple, two-parameter filter that separates a time series into a trend component and a cyclical component. The trend component represents the long-term behavior of the data, while the cyclical component captures the shorter-term fluctuations around the trend.
+
+The HP filter works by minimizing the following objective function:
+
+Minimize: (Sum of Squared Deviations) + λ (Sum of Squared Second Differences)
+
+Where:
+
+1. The first term represents the deviation of the data from the trend.
+2. The second term represents the smoothness of the trend.
+3. λ is a smoothing parameter that determines the degree of smoothness of the trend.
+
+The smoothing parameter λ is typically set to a value between 100 and 1600, depending on the frequency of the data. Higher values of λ lead to a smoother trend, while lower values lead to a more volatile trend.
+
+The HP filter has several advantages over other smoothing techniques. It is a non-parametric method, meaning that it does not make any assumptions about the underlying distribution of the data. It also allows for easy comparison of trends across different time series and can be used with data of any frequency.
+
+However, the HP filter also has some limitations. It assumes that the trend is a smooth function, which may not be the case in some situations. It can also be sensitive to changes in the smoothing parameter λ, which may result in different trends for the same data. Additionally, the filter may produce unrealistic trends for very short time series.
+
+Despite these limitations, the HP filter remains a valuable tool for analyzing economic and financial data. It is widely used by central banks and financial institutions to monitor long-term trends in the economy, and it can be used to identify turning points in the business cycle. The filter can also be used to analyze asset prices, exchange rates, and other financial variables.
+
+The Hodrick-Prescott filter is a powerful tool for analyzing economic and financial data. It separates a time series into a trend component and a cyclical component, allowing for easy identification of long-term trends and turning points in the business cycle. While it has some limitations, it remains a valuable tool for economists, central banks, and financial institutions around the world.
+
+
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © loxx
+
+//@version=5
+indicator("Goertzel Cycle Composite Wave [Loxx]", overlay = false, max_lines_count = 500)
+
+color greencolor = #2DD204
+color redcolor = #D2042D 
+
+string hpsmth = "Hodrick-Prescott Filter Smoothing"
+string zlagsmth = "Zero-lag Moving Average Smoothing"
+
+string hpsmthdt = "Hodrick-Prescott Filter Detrending"
+string zlagsmthdt = "Zero-lag Moving Average Detrending"
+string logZlagRegression = "Logarithmic Zero-lag Moving Average Regression Detrending"
+
+string none = "None"
+
+// Zero-lag moving average
+zeroLagMA(float[] src, int SmoothPer, int BarsTaken)=>
+    float sum = 0
+    float sumw = 0
+    float weight = 0
+    float[] lwma1 = array.new<float>(BarsTaken, 0)
+    float[] output = array.new<float>(BarsTaken, 0)
+    for i = BarsTaken - 1 to 0
+        for k = 0 to SmoothPer - 1
+            if i + k >= 0 and i + k < BarsTaken - 1
+                weight := SmoothPer - k
+                sumw += weight
+                sum += weight * array.get(src, i + k)
+        if sumw != 0
+            array.set(lwma1, i, sum / sumw)
+        else        
+            array.set(lwma1, i, 0)
+    sum := 0
+    sumw := 0
+    weight := 0
+    for i = 0 to BarsTaken - 1
+        for k = 0 to SmoothPer - 1
+            if i - k >= 0  
+                weight := SmoothPer - k
+                sumw += weight
+                sum += weight * array.get(lwma1, i - k)
+        if sumw != 0
+            array.set(output, i, sum / sumw)
+        else        
+            array.set(output, i, 0)
+    output
+
+// Bartels probability
+bartelsProb(int n, int N, Bvalues)=>
+    float AvgCoeffA = 0
+    float AvgCoeffB = 0
+    float AvgIndAmplit = 0
+    float AvgAmpl = 0
+    float ExptAmpl = 0
+    float ARatio = 0
+    float BP = 0
+    float[] teta = array.new<float>(n, 0)
+    float[] vsin = array.new<float>(n, 0)
+    float[] vcos = array.new<float>(n, 0)
+    float[] CoeffA = array.new<float>(N, 0)
+    float[] CoeffB = array.new<float>(N, 0)
+    float[] IndAmplit = array.new<float>(N, 0)
+    for i = 0 to n - 1
+        array.set(teta, i, 1.0 * (i + 1) / n * 2 * math.pi)
+        array.set(vsin, i, math.sin(array.get(teta, i)))
+        array.set(vcos, i, math.cos(array.get(teta, i)))
+    for t = 0 to N - 1
+        for i = 0 to n - 1
+            array.set(CoeffA, t, array.get(CoeffA, t) + array.get(vsin, i) * array.get(Bvalues, t * n + i))
+            array.set(CoeffB, t, array.get(CoeffB, t) + array.get(vcos, i) * array.get(Bvalues, t * n + i))
+        array.set(IndAmplit, t, math.pow(array.get(CoeffA, t), 2) + math.pow(array.get(CoeffB, t), 2))
+    for t = 0 to N - 1
+        AvgCoeffA += array.get(CoeffA, t)
+        AvgCoeffB += array.get(CoeffB, t)
+        AvgIndAmplit += array.get(IndAmplit, t)
+    AvgCoeffA := AvgCoeffA / N
+    AvgCoeffB := AvgCoeffB / N
+    AvgAmpl := math.sqrt(math.pow(AvgCoeffA, 2) + math.pow(AvgCoeffB, 2)) 
+    AvgIndAmplit := math.sqrt(AvgIndAmplit / N)
+    ExptAmpl := AvgIndAmplit / math.sqrt(1.0 * N)
+    ARatio := AvgAmpl / ExptAmpl
+    BP := 1 / math.exp(math.pow(ARatio, 2))
+    BP
+
+// Detrend Logrithmic Zero-lag Regression
+detrendLnZeroLagRegression(float[] src, int SmoothPer, int BarsTaken)=>
+    float[] RegValue = array.new<float>(BarsTaken, 0)
+    float[] output = array.new<float>(BarsTaken, 0)
+    float[] calcValues = zeroLagMA(src, SmoothPer, BarsTaken)
+    for i = 0 to BarsTaken - 1
+        array.set(calcValues, i, math.log( array.get(calcValues, i) ) * 100)
+    float val1 = 0
+    float val2 = 0
+    float val3 = 0
+    float sumy = 0
+    float sumx = 0
+    float sumxy = 0
+    float sumx2 = 0
+    for i = 0 to BarsTaken - 1
+        sumy += array.get(calcValues, i)
+        sumx += i
+        sumxy += i * array.get(calcValues, i)
+        sumx2 += i * i
+    val3 := sumx2 * BarsTaken - sumx * sumx
+    if val3 != 0.0 
+        val2 := (sumxy * BarsTaken - sumx * sumy) / val3
+        val1 := (sumy - sumx * val2) / BarsTaken
+        for i = 0 to BarsTaken - 1
+            array.set(RegValue, i, val1 + val2 * i)
+        for i = 0 to BarsTaken - 1
+            array.set(output, i, array.get(calcValues, i) - array.get(RegValue, i))
+    output
+
+// Bartels cycle significance test
+bartelsCycleTest(float[] src, int G, float[] cyclebuffer, float[] BartelsProb, BartNoCycles, BartSmoothPer)=>
+    for k = 0 to G - 1
+        int bpi = math.round(array.get(cyclebuffer, k))
+        if bpi > 0 
+            bval = detrendLnZeroLagRegression(src, BartSmoothPer, bpi * BartNoCycles)
+            array.set(BartelsProb, k, (1 - bartelsProb(bpi, BartNoCycles, bval)) * 100)
+    BartelsProb
+
+// Goertzel function for spectral analysis
+// src: input float array containing the data to be analyzed
+// forBar: index of the starting bar in the data array
+// samplesize: the number of samples per cycle
+// per: the maximum number of cycles to analyze
+// squaredAmp: a flag indicating whether to use the squared amplitude of the cycles
+// useAddition: a flag indicating whether to use addition or subtraction for the wave equation
+// useCosine: a flag indicating whether to use cosine or sine for the wave equation
+// UseCycleStrength: a flag indicating whether to calculate the cycle strength
+// WindowSizePast: the number of past bars to use for wave analysis
+// FilterBartels: a flag indicating whether to use Bartel's test to filter out insignificant cycles
+// BartNoCycles: the number of cycles to use for Bartel's test
+// BartSmoothPer: the number of periods to smooth for Bartel's test
+// BartSigLimit: the significance limit for Bartel's test
+// SortBartels: a flag indicating whether to sort the cycles by significance
+// goeWorkPast: a matrix used to store the past cycles for wave analysis
+// cyclebuffer: an output array containing the cycles
+// amplitudebuffer: an output array containing the amplitudes of the cycles
+// phasebuffer: an output array containing the phases of the cycles
+// cycleBartelsBuffer: an output array containing the Bartel's significance values of the cycles
+
+goertzel(float[] src, simple int forBar, simple int samplesize, simple int per, simple bool squaredAmp, simple bool useAddition, 
+     simple bool useCosine, simple bool UseCycleStrength, int WindowSizePast, 
+     simple bool FilterBartels,simple int BartNoCycles, simple int BartSmoothPer, simple int BartSigLimit, 
+     simple bool SortBartels, matrix<float> goeWorkPast, float[] cyclebuffer, 
+     float[] amplitudebuffer, float[] phasebuffer, float[] cycleBartelsBuffer)=>
+
+    // Calculate the number of samples per cycle
+    int sample = 2 * per
+
+    // Initialize arrays
+    float[] goeWork1 = array.new_float(sample + 1, 0.)  
+    float[] goeWork2 = array.new_float(sample + 1, 0.)  
+    float[] goeWork3 = array.new_float(sample + 1, 0.)  
+    float[] goeWork4 = array.new_float(sample + 1, 0.) 
+
+    // Calculate the first two temporary values
+    float temp1 = array.get(src, forBar + sample - 1)  
+    float temp2 = (array.get(src, forBar) - temp1) / (sample - 1)  
+    float temp3 = 0. 
+
+    // Fill goeWork4 and goeWork3 arrays
+    for k = sample - 1 to 1 
+        float temp = array.get(src, forBar + k - 1)  - (temp1 + temp2 * (sample - k))
+        array.set(goeWork4, k, temp)
+        array.set(goeWork3, k, 0.)
+    array.set(goeWork3, 0, 0)
+
+    // Calculate cycles
+
+    for k = 2 to per 
+        float w = 0
+        float x = 0
+        float y = 0
+        float z = math.pow(k, -1)
+        temp1 := 2.0 * math.cos(2.0 * math.pi * z)
+        for i = sample to 1  
+            w := temp1 * x - y + nz(array.get(goeWork4, i))
+            y := x
+            x := w
+        temp2 := x - y / 2.0 * temp1 
+        if temp2 == 0.0
+            temp2 := 0.0000001
+        temp3 := y * math.sin(2.0 * math.pi * z) 
+
+        // Cycle Strength = Cycle Amplitude / Cycle Length
+        // For trading, it is more important to know which cycle has the biggest influence to drive the price per bar, 
+        // and not only which cycle has the highest amplitude
+
+        if UseCycleStrength
+            if squaredAmp 
+                array.set(goeWork1, k, (math.pow(temp2, 2) + math.pow(temp3, 2)) / k) 
+            else 
+                array.set(goeWork1, k, (math.sqrt(math.pow(temp2, 2) + math.pow(temp3, 2))) / k) 
+            array.set(goeWork2, k, math.atan(temp3 / temp2))
+        else 
+            if squaredAmp 
+                array.set(goeWork1, k, math.pow(temp2, 2) + math.pow(temp3, 2)) 
+            else 
+                array.set(goeWork1, k, math.sqrt(math.pow(temp2, 2) + math.pow(temp3, 2))) 
+            array.set(goeWork2, k, math.atan(temp3 / temp2))
+
+        // Adjust phase
+        if temp2 < 0.0
+            array.set(goeWork2, k, nz(array.get(goeWork2, k)) + math.pi)
+        else
+            if temp3 < 0.0
+                array.set(goeWork2, k, nz(array.get(goeWork2, k)) + 2.0 * math.pi)
+                
+    for k = 3 to per - 1
+        if (nz(array.get(goeWork1, k)) > nz(array.get(goeWork1, k + 1)) and nz(array.get(goeWork1, k)) > nz(array.get(goeWork1, k - 1)))
+            array.set(goeWork3, k, k * math.pow(10, -4))
+        else 
+            array.set(goeWork3, k, 0.0)
+
+    // extract cycles
+    int number_of_cycles = 0
+    for i = 0 to per + 1  
+        if nz(array.get(goeWork3, i)) > 0.0
+            number_of_cycles += 1
+            array.set(cyclebuffer, number_of_cycles, math.round(10000.0 * array.get(goeWork3, i)))
+            array.set(amplitudebuffer, number_of_cycles, array.get(goeWork1, i))
+            array.set(phasebuffer, number_of_cycles, array.get(goeWork2, i))
+
+    // order cycles acc. largest amplitude or cycle strength  
+    if number_of_cycles >= 1
+        for i = 1 to number_of_cycles - 1
+            for k = i + 1 to number_of_cycles 
+                if array.get(amplitudebuffer, k) > array.get(amplitudebuffer, i)
+                    y = array.get(amplitudebuffer, i)
+                    w = array.get(cyclebuffer, i)
+                    x = array.get(phasebuffer, i)
+                    array.set(amplitudebuffer, i, array.get(amplitudebuffer, k))
+                    array.set(cyclebuffer, i, array.get(cyclebuffer, k))
+                    array.set(phasebuffer, i, array.get(phasebuffer, k))
+                    array.set(amplitudebuffer, k, y)
+                    array.set(cyclebuffer, k, w)
+                    array.set(phasebuffer, k, x)
+
+    // Execute Bartels test for cycle significance
+        if FilterBartels 
+            bartelsCycleTest(src, number_of_cycles, cyclebuffer, cycleBartelsBuffer, BartNoCycles, BartSmoothPer)
+            int no_Bcycles = 0
+            float v = 0
+            //Filter significant cycles
+            for i = 0 to number_of_cycles - 1
+                if array.get(cycleBartelsBuffer, i) > BartSigLimit
+                    array.set(amplitudebuffer, no_Bcycles, array.get(amplitudebuffer, i))
+                    array.set(cyclebuffer, no_Bcycles, array.get(cyclebuffer, i))
+                    array.set(phasebuffer,  no_Bcycles, array.get(phasebuffer, i))
+                    array.set(cycleBartelsBuffer,no_Bcycles, array.get(cycleBartelsBuffer, i))
+                    no_Bcycles += 1   
+        
+            number_of_cycles := no_Bcycles == 0 ? 0 : no_Bcycles
+
+            //Sort Bartels
+            if SortBartels and number_of_cycles >= 1
+                for i = 1 to number_of_cycles - 1
+                    for k = i + 1 to number_of_cycles 
+                        if array.get(cycleBartelsBuffer, k) > array.get(cycleBartelsBuffer, i) 
+                            y = array.get(amplitudebuffer, i) 
+                            w = array.get(cyclebuffer, i) 
+                            x = array.get(phasebuffer, i) 
+                            v := array.get(cycleBartelsBuffer, i) 
+                            array.set(amplitudebuffer, i, array.get(amplitudebuffer, k))
+                            array.set(cyclebuffer, i, array.get(cyclebuffer, k))
+                            array.set(phasebuffer, i, array.get(phasebuffer, k))
+                            array.set(cycleBartelsBuffer, i, array.get(cycleBartelsBuffer, k))
+                            array.set(amplitudebuffer, k, y)
+                            array.set(cyclebuffer, k, w)
+                            array.set(phasebuffer, k, x)
+                            array.set(cycleBartelsBuffer, k, v)
+        // calculate waves
+        for i = 1 to number_of_cycles 
+            float amplitude = array.get(amplitudebuffer, i)
+            float phase = array.get(phasebuffer, i)
+            float cycle = array.get(cyclebuffer, i)
+            float sign = 1
+            if not useAddition
+                sign := -1
+            for k = 0 to WindowSizePast - 1
+
+                // add the wave to the matrix, using either sine or cosine function
+                if useCosine
+                    matrix.set(goeWorkPast, k, i, amplitude * math.cos(phase + sign * k * 2.0 * math.pi / cycle))
+                else 
+                    matrix.set(goeWorkPast, k, i, amplitude * math.sin(phase + sign * k * 2.0 * math.pi / cycle))
+
+    // return the number of cycles found
+    number_of_cycles
+
+// Hodrick-Prescott Filter
+hodrickPrescottFilter(float[] src, float lamb, int per)=>
+    H1 = 0., H2 = 0., H3 = 0., H4 = 0., H5 = 0., 
+    HH1 = 0., HH2 = 0., HH3 = 0., HH5 = 0.
+    HB = 0., HC = 0., Z = 0.
+    float[] a = array.new<float>(per, 0.)
+    float[] b = array.new<float>(per, 0.)
+    float[] c = array.new<float>(per, 0.)
+    float[] output = array.new<float>(per, 0.)
+    for i = 0 to per - 1
+        array.set(output, i, array.get(src, i))
+    array.set(a, 0, 1.0 + lamb)
+    array.set(b, 0, -2.0 * lamb)
+    array.set(c, 0, lamb)
+    for i = 1 to per - 3
+        array.set(a, i, 6.0 * lamb + 1.0)
+        array.set(b, i, -4.0 * lamb)
+        array.set(c, i, lamb)
+    array.set(a,       1, 5.0 * lamb + 1)
+    array.set(a, per - 1, 1.0 + lamb)
+    array.set(a, per - 2, 5.0 * lamb + 1.0)
+    array.set(b, per - 2, -2.0 * lamb)
+    array.set(b, per - 1, 0.)
+    array.set(c, per - 2, 0.)
+    array.set(c, per - 1, 0.)
+    for i = 0 to per - 1 
+        Z := array.get(a, i) - H4 * H1 - HH5 * HH2
+        if (Z == 0) 
+            break
+        HB := array.get(b, i)
+        HH1 := H1
+        H1 := (HB - H4 * H2) / Z
+        array.set(b, i, H1)
+        HC := array.get(c, i)
+        HH2 := H2
+        H2 := HC / Z
+        array.set(c, i, H2)
+        array.set(a, i, (array.get(src, i) - HH3 * HH5 - H3 * H4) / Z)
+        HH3 := H3
+        H3 := array.get(a, i)
+        H4 := HB - H5 * HH1
+        HH5 := H5
+        H5 := HC
+    H2 := 0
+    H1 := array.get(a, per - 1)
+    array.set(output, per - 1, H1)
+    for i = per - 2 to 0
+        array.set(output, i, array.get(a, i) - array.get(b, i) * H1 - array.get(c, i) * H2)
+        H2 := H1
+        H1 := array.get(output, i)
+    output
+
+// Detrending options
+detrendCenteredMA(float[] src, int period1, int period2, int calcBars, string DTmethod)=>
+    if DTmethod == hpsmthdt
+        calcValues1 = hodrickPrescottFilter(src, 0.0625 / math.pow(math.sin(math.pi / period1), 4), calcBars)
+        calcValues2 = hodrickPrescottFilter(src, 0.0625 / math.pow(math.sin(math.pi / period2), 4), calcBars)
+        for i = 0 to calcBars - 1
+            array.set(src, i, array.get(calcValues1, i) - array.get(calcValues2, i))
+    if DTmethod == zlagsmthdt
+        calcValues1 = zeroLagMA(src, period1, calcBars)
+        calcValues2 = zeroLagMA(src, period2, calcBars)
+        for i = 0 to calcBars - 1
+            array.set(src, i, array.get(calcValues1, i) - array.get(calcValues2, i))
+
+// BarToCalculate: This setting determines the starting bar for cycle calculations. 
+// Set it to 0 for the current (open) bar, or any number > 0 for closed bars 
+// (specific bar depends on the value entered).
+
+// UseCosineForWaves: Choose between sine or cosine for wave reconstruction. 
+// Cosine is the preferred method for Goertzel calculations.
+
+// UseAdditionForSteps: Determines how previous bar phases are reconstructed. 
+// If set to true, it adds steps to the current phase. If set to false, it 
+// subtracts steps from the current phase.
+
+// UseSquaredAmp: Useful for adding many cycles, but may be misleading 
+// with 2 or 3 cycles. Recommended usage.
+
+// UseTopCycles: Sorts by largest amplitude or cycle strength. Not necessarily the 
+// waves with the largest Bartels cycle significance, but often show significant values. 
+// Use cycle strength and Bartels >50 and select cycles with strength >1. Do not 
+// use more than 10 cycles.
+
+// Subtract Noise: Only works when UseTopCycles < max. shown cycles 
+
+// Bartels Cycle Significance Test: Applied to every extracted Goertzel cycle.
+
+// Smoothing: Original time series data can be smoothed with Hodrick 
+// Prescott filter or Absolutely No Lag LWMA.
+
+// Detrending: Various methods are available, including Absolutely 
+// No Lag LWMA, a linear regression of the log-transformed 
+// smoothed time series data, and the HP algorithm.
+
+// SampleSize: Calculated as BartNoCycles * MaxCycLength + BarToCalculate. 
+// WindowSizePast must be >= SampleSize.
+
+// UseCycleStrength: Used as an alternative to amplitude before the Bartels test.
+
+float src = input.source(close, "Source", group = "Basic Settings")
+int MaxPer = input.int(120, "Max Period", minval = 2, group = "Basic Settings")
+int WindowSizePast = input.int(100, "Window Size Past", group = "Basic Settings")
+int StartAtCycle = input.int(1, "Start Cycle At", group = "Basic Settings")
+int UseTopCycles = input.int(2, "Use Top Cycles", group = "Basic Settings")
+int BarToCalculate = input.int(1, "Bar to Calculate", group = "Basic Settings")
+int backbars = input.int(400, "Number of Bars to Render", group = "Basic Settings", tooltip ="How many bars to plot.The higher the number the slower the computation.")
+
+string detrendornot = input.string(hpsmthdt, "Smoothing Mode", options = [none, hpsmth, zlagsmth, hpsmthdt, zlagsmthdt, logZlagRegression], group = "Source Price Detrending/Smoothing Settings")
+
+int DT_ZLper1 = input.int(10, "Zero-lag Moving Average Fast Period", group = "Source Price Detrending Settings")
+int DT_ZLper2 = input.int(40, "Zero-lag Moving Average Slow Period", group = "Source Price Detrending Settings")
+int DT_HPper1 = input.int(20, "Hodrick-Prescott Filter Fast Period", group = "Source Price Detrending Settings")
+int DT_HPper2 = input.int(80, "Hodrick-Prescott Filter Slow Period", group = "Source Price Detrending Settings")
+int DT_RegZLsmoothPer = input.int(5, "Logarithmic Zero-lag Moving Average Regression Period", group = "Source Price Detrending Settings")
+
+int HPsmoothPer = input.int(20, "Hodrick-Prescott Filter Period",  group = "Source Price Smoothing Settings")
+int ZLMAsmoothPer = input.int(10, "Zero-lag Moving Average Period", group = "Source Price Smoothing Settings")
+
+bool FilterBartels = input.bool(false, "Filter Bartels", group = "Bartels Cycle Significance Settings")
+int BartNoCycles = input.int(5, "Bartel Number of Cycles", group = "Bartels Cycle Significance Settings")
+int BartSmoothPer = input.int(2, "Bartel Smoothing Period", group = "Bartels Cycle Significance Settings")
+int BartSigLimit = input.int(50, "Bartel Signal Limit", group = "Bartels Cycle Significance Settings")
+bool SortBartels = input.bool(false, "Sort Bartels", group = "Bartels Cycle Significance Settings")
+
+bool squaredAmp = input.bool(true, "Squared Amplitude",group =  "Miscellaneous Filter Settings")
+bool useAddition = input.bool(false, "Use Addition", group = "Miscellaneous Filter Settings")
+bool useCosine = input.bool(true, "Use Cosine", group = "Miscellaneous Filter Settings")
+bool SubtractNoise = input.bool(false, "Subtract Noise", group = "Miscellaneous Filter Settings")
+bool UseCycleStrength = input.bool(true, "Use Cycle Strength", group = "Miscellaneous Filter Settings")
+
+colorbars = input.bool(true, "Color bars?", group = "UI Options")
+showSigs = input.bool(true, "Show signals?", group = "UI Options")
+
+plot(0, "Zero-line", color = color.gray)
+float out = 0
+
+if last_bar_index - bar_index < backbars
+    WindowSizePast := math.max(WindowSizePast, 2 * MaxPer)
+    matrix<float> goeWorkPast = matrix.new<float>(WindowSizePast, WindowSizePast, 0)
+    SampleSize = BartNoCycles * MaxPer + BarToCalculate
+    float[] cyclebuffer = array.new<float>(MaxPer + 1, 0)
+    float[] amplitudebuffer = array.new<float>(MaxPer + 1, 0)
+    float[] phasebuffer = array.new<float>(MaxPer + 1, 0)
+    float[] cycleBartelsBuffer = array.new<float>(MaxPer * 3, 0)
+    float[] srcVal = array.new<float>(SampleSize, 0)
+
+    for i = 0 to SampleSize - 1
+        array.set(srcVal, i, nz(src[i]))
+
+    if detrendornot == hpsmthdt
+        detrendCenteredMA(srcVal, DT_HPper1, DT_HPper2, SampleSize, detrendornot)
+    if detrendornot == zlagsmthdt
+        detrendCenteredMA(srcVal, DT_ZLper1, DT_ZLper2, SampleSize, detrendornot)
+    if detrendornot == logZlagRegression
+        srcVal := detrendLnZeroLagRegression(srcVal, DT_RegZLsmoothPer, SampleSize)
+    if detrendornot == hpsmth
+        srcVal := hodrickPrescottFilter(srcVal, 0.0625/math.pow(math.sin(math.pi / HPsmoothPer), 4), SampleSize)
+    if detrendornot == zlagsmth
+        srcVal := zeroLagMA(srcVal, ZLMAsmoothPer, SampleSize)
+            
+    int number_of_cycles = goertzel(srcVal, BarToCalculate, SampleSize, MaxPer, squaredAmp, useAddition, useCosine, UseCycleStrength, WindowSizePast,
+         FilterBartels, BartNoCycles, BartSmoothPer, BartSigLimit, 
+         SortBartels, goeWorkPast, cyclebuffer, amplitudebuffer, phasebuffer, cycleBartelsBuffer)
+
+    // epgoertzel = end pointed goertzel  
+    float[] epgoertzel = array.new<float>(WindowSizePast + 1, 0)
+
+    // past bar calc.  of composite wave
+    for i = 0 to WindowSizePast - 1
+        array.set(epgoertzel, i, 0) 
+        for k = StartAtCycle to StartAtCycle + UseTopCycles - 1
+            array.set(epgoertzel, i, array.get(epgoertzel, i) + matrix.get(goeWorkPast, 0, k))
+        if SubtractNoise
+            if number_of_cycles >= 1
+                for k = StartAtCycle + UseTopCycles - 1 to number_of_cycles - 1
+                    array.set(epgoertzel, i, array.get(epgoertzel, i) - matrix.get(goeWorkPast, 0, k))
+
+    out := array.get(epgoertzel, 0)
+
+float middle = 0
+color colorout = out > middle ? greencolor : out < middle ? redcolor : color.gray
+
+plot(last_bar_index - bar_index < backbars ? out : na, "Goertzel Cycle Composite Wave", color = colorout, linewidth = 2)
+
+barcolor(last_bar_index - bar_index < backbars and colorbars ? colorout : na)
+
+goLong = ta.crossover(out, middle)
+goShort = ta.crossunder(out, middle)
+
+plotshape(showSigs and goLong, title = "Long", color = color.yellow, textcolor = color.yellow, text = "L", style = shape.triangleup, location = location.bottom, size = size.auto)
+plotshape(showSigs and goShort, title = "Short", color = color.fuchsia, textcolor = color.fuchsia, text = "S", style = shape.triangledown, location = location.top, size = size.auto)
+
+alertcondition(goLong,  title = "Long",  message = "Goertzel Cycle Composite Wave [Loxx]: Long\nSymbol: {{ticker}}\nPrice: {{close}}")
+alertcondition(goShort, title = "Short", message = "Goertzel Cycle Composite Wave [Loxx]: Short\nSymbol: {{ticker}}\nPrice: {{close}}")

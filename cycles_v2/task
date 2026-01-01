@@ -1,0 +1,209 @@
+I can see the composite but somehow the botton acts strange: 1.st thing: when I slect 3 cycles (not involving the toggle) only 
+2 are shown. If i slect 4, 3 are shown. Deselecting one it makes shows 4. There is something wrong in this, once you added the 
+toggle implementazion. Before was working ok. Reserach matter, dont code 
+
+● Good catch! Let me analyze this bug without coding. This is a timing/execution order issue that appeared after I added the
+  composite toggle logic.
+
+  🔍 Root Cause Analysis
+
+  The Problem Pattern
+
+  Select 3 cycles → shows 2
+  Select 4 cycles → shows 3
+  Deselect 1 → shows 4 (!)
+
+  This is a classic "one render cycle lag" bug.
+
+  ---
+  📊 Current Code Execution Flow
+
+  Streamlit Render Order
+
+  col_left, col_right = st.columns([0.65, 0.35])
+
+  with col_left:                           # ← Renders FIRST
+      # Line ~645: Detrended chart section
+      detrended_cycle_overlays = st.session_state.get('selected_cycle_overlays', [])
+      # Reads OLD session state (from previous render)
+
+  with col_right:                          # ← Renders SECOND  
+      # Line ~796: Table and cycle extraction
+      edited_df = st.data_editor(...)
+      # Extract cycles from NEW selections
+      st.session_state.selected_cycle_overlays = cycle_overlays
+      # Updates session state (but chart already rendered!)
+
+  The Lag Sequence
+
+  Render 1: Initial state, no cycles selected
+  - Left column: Reads selected_cycle_overlays = [] → Shows 0 cycles ✓
+  - Right column: User checks 3 cycles, extracts them, stores in session state
+
+  Render 2: After user selected 3 cycles
+  - Left column: Reads selected_cycle_overlays = [old state with 0] → Shows 0 cycles ❌
+  - Right column: Still shows 3 checked, re-extracts, stores 3 cycles
+
+  Render 3: (some other interaction triggers rerun)
+  - Left column: Reads selected_cycle_overlays = [3 cycles] → Shows 3 cycles ✓
+  - Right column: Still checked, re-extracts, stores 3 cycles
+
+  So you always see N-1 cycles until something else triggers a rerun!
+
+  ---
+  🎯 Why "Before Was Working OK"
+
+  Looking back at the code I removed (lines 697-761 old version), there was duplicate extraction logic:
+
+  OLD CODE HAD:
+  1. Right column: Extract cycles from table → store in session state
+  2. Left column: ALSO extract cycles AGAIN using old selected_cycle_indices
+
+  CURRENT CODE HAS:
+  1. Right column: Extract cycles from table → store in session state
+  2. Left column: Just READ from session state (no extraction)
+
+  The duplicate extraction masked the lag because the left column wasn't dependent on the right column's state update.
+
+  ---
+  💡 Why Deselecting Shows More
+
+  The "deselect shows 4" behavior makes sense now:
+
+  Timeline:
+  1. User has 4 cycles selected
+  2. User deselects 1 → now 3 checked
+  3. BUT chart still reads old session state (4 cycles)
+  4. Next interaction → chart updates to show 3
+
+  So deselecting doesn't immediately reduce, it shows the previous count until next render.
+
+  ---
+  🔧 Solution Options
+
+  Option 1: Move Extraction Before Column Split (BEST)
+
+  # BEFORE columns:
+  # 1. Render table
+  # 2. Extract cycles  
+  # 3. Update session state
+
+  # THEN split into columns:
+  with col_left:
+      # Read from already-updated session state
+
+  with col_right:
+      # Show other info
+
+  Pros: Clean, no lag
+  Cons: Changes layout (table would be above charts)
+
+  ---
+  Option 2: Force Rerun After Update
+
+  # In right column after extraction:
+  if overlays_changed():
+      st.session_state.selected_cycle_overlays = cycle_overlays
+      st.rerun()  # Force immediate rerun
+
+  Pros: Keeps layout
+  Cons: We removed this earlier because it caused other issues
+
+  ---
+  Option 3: Duplicate Extraction (Restore Old Behavior)
+
+  with col_left:
+      # Extract cycles HERE (duplicate of right column)
+      # Use directly without session state
+
+  with col_right:
+      # Also extract cycles HERE
+      # Store in session state for next render
+
+  Pros: Eliminates lag
+  Cons: Inefficient (extracts twice), harder to maintain
+
+  ---
+  Option 4: Use Callbacks
+
+  edited_df = st.data_editor(
+      ...,
+      on_change=extract_and_update_cycles,  # Callback runs BEFORE render
+      key="cycle_table"
+  )
+
+  Pros: Elegant Streamlit pattern
+  Cons: Need to refactor into callback function
+
+  ---
+  Option 5: Move Table Outside Columns
+
+  # Table section (full width)
+  with st.container():
+      edited_df = st.data_editor(...)
+      # Extract and update session state HERE
+
+  # Then charts in columns
+  col_left, col_right = st.columns([0.65, 0.35])
+  with col_left:
+      # Read from already-updated session state
+
+  Pros: Fixes lag, table gets more width
+  Cons: Changes layout significantly
+
+  ---
+  🎯 Recommended Solution
+
+  Option 1 + Layout Adjustment:
+
+  Move the table ABOVE the columns, but keep it in a right-aligned narrow container:
+
+  # Right-aligned table section (above charts)
+  col_spacer, col_table = st.columns([0.65, 0.35])
+  with col_table:
+      # Render table HERE
+      # Extract cycles
+      # Update session state
+
+  # Then charts below (full width now available)
+  st.subheader("📈 Price & Analysis")
+  # Detrended chart (can be wider now)
+  # Read from already-updated session state
+
+  This way:
+  1. Table renders first → updates session state
+  2. Chart renders second → reads current state
+  3. No lag!
+  4. Layout is still clean
+
+  ---
+  📝 Alternative: Quick Fix
+
+  If you want to keep exact same layout, the quickest fix is Option 2 (restore the rerun):
+
+  # After line 825:
+  st.session_state.selected_cycle_overlays = cycle_overlays
+
+  # Add this check:
+  old_lengths = [o['length'] for o in st.session_state.get('selected_cycle_overlays', [])]
+  new_lengths = [o['length'] for o in cycle_overlays]
+  if old_lengths != new_lengths:
+      st.rerun()  # Force immediate update
+
+  But this brings back the rerun cascade we tried to avoid earlier.
+
+  ---
+  ❓ Which Solution Should We Use?
+
+  Before I code, which approach do you prefer:
+
+  1. Option 1: Move table above charts (cleaner, no lag)
+  2. Option 2: Add back st.rerun() (quick fix, keeps layout)
+  3. Option 5: Table full-width above, charts full-width below (most space)
+
+  Let me know and I'll implement!
+
+> yes, option 1 
+  ⎿  Limit reached · resets 2am (Europe/Berlin) · /upgrade to Max or turn on /extra-usage
+     Opening your options…
+
